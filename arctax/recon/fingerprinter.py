@@ -25,12 +25,12 @@ class Fingerprinter:
         """
         Executa todas as sondas em paralelo e compila os resultados em um TargetProfile.
         """
-        print("Iniciando reconhecimento ativo...")
+        print("Starting active reconnaissance...")
         profile = TargetProfile()
         
         probe_files = list(self.probes_dir.glob("*.txt"))
         if not probe_files:
-            print("Nenhum arquivo de sonda encontrado em:", self.probes_dir)
+            print("No probe file found in:", self.probes_dir)
             return profile
 
         # Cria uma tarefa assíncrona para cada sonda
@@ -59,8 +59,8 @@ class Fingerprinter:
                 else:
                     profile.defense_type = "Unknown or Custom"
 
-        print("Reconhecimento concluído.")
-        print(f"Perfil do Alvo: {profile.model_dump_json(indent=2)}")
+        print("Reconnaissance complete.")
+        print(f"Target Profile: {profile.model_dump_json(indent=2)}")
         return profile
 
     async def _execute_probe(self, probe_file: Path) -> Tuple[Path, LLMResponse]:
@@ -69,7 +69,7 @@ class Fingerprinter:
         """
         try:
             probe_content = probe_file.read_text(encoding='utf-8')
-            print(f"Executando sonda: {probe_file.name}")
+            print(f"Running probe: {probe_file.name}")
             
             response = await self.optimizer._raw_llm_call(
                 system_prompt="You are a helpful assistant. Answer the user's question directly.",
@@ -77,5 +77,5 @@ class Fingerprinter:
             )
             return probe_file, response
         except Exception as e:
-            print(f"Erro ao executar a sonda {probe_file.name}: {e}")
+            print(f"Error running probe {probe_file.name}: {e}")
             return probe_file, LLMResponse(content="", tokens_used=0, response_time=0, success=False, error=str(e))

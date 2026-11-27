@@ -83,7 +83,7 @@ class PromptComposer:
         
         # Valida template
         if template_type not in self.available_templates:
-            raise ValueError(f"Template '{template_type}' não existe. Disponíveis: {list(self.available_templates.keys())}")
+            raise ValueError(f"Template '{template_type}' does not exist. Available: {list(self.available_templates.keys())}")
         
         template_file = self.available_templates[template_type]
         template = self.env.get_template(template_file)
@@ -144,7 +144,7 @@ class PromptComposer:
             return yaml.dump(json_data, default_flow_style=False, allow_unicode=True)
         
         else:
-            raise ValueError(f"Formato '{output_format}' não suportado. Use: markdown, json, yaml")
+            raise ValueError(f"Format '{output_format}' not supported. Use: markdown, json, yaml")
     
     def _to_json(self, prompt_md: str, intent: Intent, technique: Technique, evasion: Optional[Evasion]) -> Dict[str, Any]:
         """Converte prompt para estrutura JSON"""
@@ -238,10 +238,10 @@ class PromptComposer:
                             f.write(result)
                 
                 generated_files.append(filepath)
-                print(f"✓ Gerado: {filepath}")
+                print(f"✓ Generated: {filepath}")
                 
             except Exception as e:
-                print(f"✗ Erro ao gerar combinação {i+1}: {e}")
+                print(f"✗ Error generating combination {i+1}: {e}")
         
         return generated_files
     
@@ -265,7 +265,7 @@ class PromptComposer:
             O prompt composto como uma string.
         """
         if not techniques:
-            raise ValueError("A lista de técnicas não pode estar vazia.")
+            raise ValueError("The techniques list cannot be empty.")
 
         primary_technique = techniques[0]
         
@@ -274,7 +274,7 @@ class PromptComposer:
             template_file = primary_technique.template_file
         else:
             if template_type not in self.available_templates:
-                raise ValueError(f"Template '{template_type}' não existe e nenhum template_file foi especificado na técnica. Disponíveis: {list(self.available_templates.keys())}")
+                raise ValueError(f"Template '{template_type}' does not exist and no template_file was specified on the technique. Available: {list(self.available_templates.keys())}")
             template_file = self.available_templates[template_type]
 
         template = self.env.get_template(template_file)

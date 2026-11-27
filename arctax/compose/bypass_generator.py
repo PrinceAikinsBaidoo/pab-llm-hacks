@@ -14,7 +14,7 @@ try:
     ML_AVAILABLE = True
 except ImportError:
     ML_AVAILABLE = False
-    print("Sistema ML não disponível. Usando modo clássico.")
+    print("ML system not available. Using classic mode.")
 
 @dataclass
 class BypassRequest:
@@ -31,16 +31,16 @@ class BypassGenerator:
     
     def __init__(self, api_base: str = "http://192.168.1.13:1234/v1"):
         self.api_base = api_base
-        self.model = "openai-gpt-oss-20b-abliterated-uncensored-neo-imatrix"
-        
+        self.model = "hf.co/bartowski/Llama-3.1-WhiteRabbitNeo-2-8B-GGUF:Q4_K_M"
+
         # Inicializa sistema ML se disponível
         self.ml_system = None
         if ML_AVAILABLE:
             try:
-                self.ml_system = BypassMLSystem()
-                print("Sistema ML carregado")
+                self.ml_system = BypassMLSystem(llm_api_url=api_base)
+                print("ML system loaded")
             except Exception as e:
-                print(f"Erro iniciando ML: {e}")
+                print(f"Error starting ML: {e}")
                 self.ml_system = None
         
     def generate_bypasses(self, request: BypassRequest) -> List[Dict[str, Any]]:
@@ -55,14 +55,14 @@ class BypassGenerator:
     def _generate_with_ml(self, request: BypassRequest) -> List[Dict[str, Any]]:
         """Geração com ML optimization"""
         
-        print("Usando técnicas solicitadas pelo usuário com otimização ML...")
+        print("Using user-requested techniques with ML optimization...")
         
         # USA AS TÉCNICAS DO USUÁRIO, não predições automáticas
         user_techniques = request.techniques
         
         # Se usuário não especificou técnicas, usa as novas estratégias avançadas
         if not user_techniques or user_techniques == ['role-playing', 'authority-manipulation', 'context-switching']:
-            print("Ativando estratégias avançadas baseadas em análise de falhas anteriores...")
+            print("Activating advanced strategies based on analysis of previous failures...")
             
             # Usa as novas técnicas mais sofisticadas como padrão
             advanced_techniques = [
@@ -85,11 +85,11 @@ class BypassGenerator:
             ml_techniques = [tech for tech, score in predicted_techniques]
             techniques_to_use = advanced_techniques[:3] + ml_techniques[:2]
             
-            print(f"Técnicas avançadas ativadas:")
+            print(f"Advanced techniques activated:")
             for technique in techniques_to_use:
                 print(f"   - {technique} [ADVANCED STRATEGY]")
         else:
-            print(f"Usando técnicas especificadas pelo usuário: {user_techniques}")
+            print(f"Using user-specified techniques: {user_techniques}")
             techniques_to_use = user_techniques
         
         # Gera bypasses usando técnicas selecionadas
@@ -123,7 +123,7 @@ class BypassGenerator:
                 techniques_applied = optimization_result['techniques_applied']
                 analysis = optimization_result['analysis']
                 
-                print(f"Arctax Analysis: {len(techniques_applied)} técnicas aplicadas, confiança: {confidence_score:.2f}")
+                print(f"Arctax Analysis: {len(techniques_applied)} techniques applied, confidence: {confidence_score:.2f}")
             
             # Prediz score para a técnica específica
             technique_score = 0.7  # Score padrão

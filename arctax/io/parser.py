@@ -328,7 +328,7 @@ class MarkdownParser:
                         else:
                             taxons.append(result)
                 except Exception as e:
-                    print(f"Erro ao parsear {file_path}: {e}")
+                    print(f"Error parsing {file_path}: {e}")
         
         return taxons
     
